@@ -22,7 +22,7 @@ jobs:
         # Every supported alibabacloud/oss-v2 minor line must keep working.
         oss: ['0.4', '0.5']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -70,7 +70,7 @@ jobs:
       matrix:
         guzzle: ['*', '^8.0']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
@@ -100,7 +100,7 @@ jobs:
     name: Supported oss-v2 range covers upstream stable releases
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
