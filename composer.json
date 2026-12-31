@@ -11,7 +11,7 @@
     ],
     "require": {
         "php": "^8.3",
-        "league/flysystem": "^3.0",
+        "league/flysystem": "^3.10",
         "alibabacloud/oss-v2": "^0.4 || ^0.5"
     },
     "conflict": {

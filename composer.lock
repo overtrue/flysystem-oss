@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d1d7d2fd50cd6ffa958327e029261952",
+    "content-hash": "682d9754a891c6b19abc9174a722dfda",
     "packages": [
         {
             "name": "alibabacloud/oss-v2",
