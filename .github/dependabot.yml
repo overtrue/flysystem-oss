@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: "/"
+    schedule:
+      interval: weekly
+    # Widen constraints (e.g. "^0.4" -> "^0.4 || ^0.5") instead of only bumping
+    # the minimum, so new 0.x minor releases of dependencies open PRs.
+    versioning-strategy: widen
+    open-pull-requests-limit: 10
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
