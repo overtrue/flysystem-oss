@@ -38,7 +38,7 @@ jobs:
           set -euo pipefail
           if [ "${{ matrix.dependencies }}" = "lowest" ]; then
             # Test the declared minimum, even if Composer would normally skip it
-            # because of an advisory. Audit remains strict in the highest job.
+            # because of an advisory. Both audit steps remain strict.
             composer config --global policy.advisories.block false
             rm -f composer.lock
             composer update --prefer-dist --no-interaction --prefer-stable --prefer-lowest --with "alibabacloud/oss-v2:^$OSS_LINE"
@@ -50,7 +50,7 @@ jobs:
         env:
           OSS_LINE: ${{ matrix.oss }}
         run: |
-          php .github/scripts/verify-minimum.php             league/flysystem=3.10.0             "alibabacloud/oss-v2=$OSS_LINE.0"             league/flysystem-adapter-test-utilities=3.0.0             phpunit/phpunit=12.0.0             mockery/mockery=1.6.1             laravel/pint=1.20.0
+          php .github/scripts/verify-minimum.php             league/flysystem=3.35.3             "alibabacloud/oss-v2=$OSS_LINE.0"             league/flysystem-adapter-test-utilities=3.0.0             phpunit/phpunit=12.5.22             mockery/mockery=1.6.1             laravel/pint=1.32.2
       - name: Show resolved SDK and Guzzle versions
         run: |
           composer show alibabacloud/oss-v2 | sed -n '1,3p'
@@ -67,15 +67,9 @@ jobs:
       - name: Check platform requirements
         run: composer check-platform-reqs
       - name: Audit production dependencies
-        if: matrix.dependencies != 'lowest'
         run: composer audit --locked --no-dev
       - name: Audit all dependencies
-        if: matrix.dependencies != 'lowest'
         run: composer audit --locked
-      - name: Report advisories for declared minimum dependencies
-        if: matrix.dependencies == 'lowest'
-        run: |
-          composer audit --locked || echo "::warning::The declared minimum dependencies have security advisories; see the audit output above."
       - name: PHP syntax check
         run: find src tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Run tests
